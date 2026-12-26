@@ -1,0 +1,12 @@
+{
+  "name": "fox-city",
+  "version": "1.0.0",
+  "description": "Fox City: red social abierta de videos cortos por distritos urbanos (sin registro obligatorio).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

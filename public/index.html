@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Fox City — Videos cortos abiertos por distritos</title>
+  <meta name="description" content="Entra sin registro a Fox City, descubre videos por distritos urbanos y publica tus clips al instante." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF6B2B'/%3E%3Cpath d='M5 7L11.5 11.5L16 10.5L20.5 11.5L27 7L26 17.5C25.5 22.8 20.8 26 16 28C11.2 26 6.5 22.8 6 17.5L5 7Z' fill='white'/%3E%3Ccircle cx='12.2' cy='18.2' r='1.5' fill='%231C1917'/%3E%3Ccircle cx='19.8' cy='18.2' r='1.5' fill='%231C1917'/%3E%3Cpath d='M14 22.2L16 24L18 22.2H14Z' fill='%23FF6B2B'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <button id="brand-home-btn" class="brand" aria-label="Ir a Plaza Central">
+          <div class="brand-mark">
+            <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+              <path d="M5 7L11.5 11.5L16 10.5L20.5 11.5L27 7L26 17.5C25.5 22.8 20.8 26 16 28C11.2 26 6.5 22.8 6 17.5L5 7Z" fill="white"/>
+              <path d="M8.5 10.5L11.5 12.6L9.2 15.2L8.5 10.5Z" fill="#FF6B2B"/>
+              <path d="M23.5 10.5L20.5 12.6L22.8 15.2L23.5 10.5Z" fill="#FF6B2B"/>
+              <circle cx="12.2" cy="18.2" r="1.4" fill="#1C1917"/>
+              <circle cx="19.8" cy="18.2" r="1.4" fill="#1C1917"/>
+              <path d="M14 22.2L16 24L18 22.2H14Z" fill="#FF6B2B"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">Fox City</div>
+            <div class="brand-sub">Videos abiertos por barrios</div>
+          </div>
+        </button>
+
+        <nav class="nav-list" aria-label="Navegación principal">
+          <button data-nav="feed" id="nav-feed" class="nav-btn active">Plaza Central</button>
+          <button data-nav="following" id="nav-following" class="nav-btn">
+            <span>Siguiendo</span>
+            <span id="sidebar-following-count" class="nav-badge">0</span>
+          </button>
+          <button data-nav="explore" id="nav-explore" class="nav-btn">Radar Urbano</button>
+          <button data-nav="profile" id="nav-profile" class="nav-btn">Mi Perfil</button>
+        </nav>
+
+        <button id="desktop-publish-btn" class="btn-primary">+ Publicar video</button>
+
+        <div>
+          <div class="section-label">Distritos</div>
+          <div id="sidebar-districts"></div>
+        </div>
+      </div>
+
+      <button id="sidebar-pass-btn" class="pass-card">
+        <div id="sidebar-avatar" class="avatar avatar-md"></div>
+        <div style="min-width:0; flex:1;">
+          <div id="sidebar-name" style="font-weight:700; font-size:0.86rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
+          <div id="sidebar-handle" style="font-size:0.75rem; color:var(--muted);"></div>
+        </div>
+      </button>
+    </aside>
+
+    <main class="main">
+      <!-- FEED VIEW -->
+      <section id="view-feed" class="view">
+        <header class="topbar">
+          <div class="mobile-brand">Fox City</div>
+          <div id="top-district-rail" class="pill-rail"></div>
+          <button id="global-mute-btn" class="mute-btn">Silencio</button>
+        </header>
+
+        <div class="feed-wrap">
+          <div id="feed-container" class="feed-snap"></div>
+          <div class="feed-arrows">
+            <button id="feed-prev-btn" class="arrow-btn" aria-label="Video anterior">&#8593;</button>
+            <button id="feed-next-btn" class="arrow-btn" aria-label="Siguiente video">&#8595;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPLORE VIEW -->
+      <section id="view-explore" class="view view-scroll hidden">
+        <div class="container">
+          <div class="explore-header">
+            <div>
+              <h1 class="page-title">Radar Urbano</h1>
+              <p class="page-sub">Descubre clips, hashtags y creadores activos en toda Fox City.</p>
+            </div>
+            <input id="explore-search" type="search" class="input" style="max-width:300px;" placeholder="Buscar videos, @usuario o #tema" />
+          </div>
+          <div id="explore-districts" class="pill-rail"></div>
+          <div id="explore-grid" class="grid-videos"></div>
+        </div>
+      </section>
+
+      <!-- PROFILE VIEW -->
+      <section id="view-profile" class="view view-scroll hidden">
+        <div class="container">
+          <div class="profile-card">
+            <div id="profile-avatar" class="avatar avatar-lg"></div>
+            <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:6px;">
+              <h1 id="profile-name" class="page-title"></h1>
+              <div id="profile-handle" style="color:var(--muted); font-family:ui-monospace, monospace; font-size:0.86rem;"></div>
+              <p id="profile-bio" style="margin:0; font-size:0.88rem;"></p>
+              <div class="stats">
+                <div><strong id="stat-posts">0</strong> <span>videos</span></div>
+                <div><strong id="stat-paws">0</strong> <span>huellas</span></div>
+                <div><strong id="stat-following">0</strong> <span>siguiendo</span></div>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button id="profile-edit-btn" class="btn-secondary">Editar pase</button>
+              <button id="profile-publish-btn" class="btn-primary">+ Publicar</button>
+            </div>
+          </div>
+
+          <div class="tabs">
+            <button data-ptab="posts" class="tab-btn active">Mis videos</button>
+            <button data-ptab="saved" class="tab-btn">Guardados</button>
+            <button data-ptab="liked" class="tab-btn">Con mi huella</button>
+          </div>
+
+          <div id="profile-grid" class="grid-videos"></div>
+        </div>
+      </section>
+
+      <!-- MOBILE NAV -->
+      <nav class="bottom-nav" aria-label="Navegación móvil">
+        <button data-nav="feed" class="mnav-btn active">Plaza</button>
+        <button data-nav="explore" class="mnav-btn">Radar</button>
+        <button id="mobile-publish-btn" class="mnav-pub" aria-label="Publicar video">+</button>
+        <button data-nav="following" class="mnav-btn">Siguiendo</button>
+        <button data-nav="profile" class="mnav-btn">Perfil</button>
+      </nav>
+    </main>
+  </div>
+
+  <!-- COMMENTS DRAWER -->
+  <div id="comments-backdrop" class="backdrop drawer hidden">
+    <div class="drawer-panel" role="dialog" aria-label="Comentarios">
+      <div class="modal-head">
+        <div>
+          <strong style="font-size:0.95rem;">Comentarios</strong>
+          <div id="comments-subtitle" style="font-size:0.74rem; color:var(--muted);"></div>
+        </div>
+        <button id="comments-close-btn" class="icon-close" aria-label="Cerrar">&#10005;</button>
+      </div>
+      <div id="vibe-bar" class="pill-rail" style="padding:10px 14px; border-bottom:1px solid var(--border); flex:0 0 auto;"></div>
+      <div id="comments-list" class="modal-body" style="flex:1;"></div>
+      <form id="comment-form" class="comment-composer">
+        <div id="comment-my-avatar" class="avatar avatar-sm"></div>
+        <input id="comment-input" type="text" class="input" maxlength="220" placeholder="Deja tu comentario en la ciudad..." />
+        <button type="submit" class="btn-primary" style="padding:9px 14px;">Enviar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PUBLISH MODAL -->
+  <div id="publish-modal" class="backdrop hidden">
+    <div class="modal" role="dialog" aria-label="Publicar en Fox City">
+      <div class="modal-head">
+        <div>
+          <strong style="font-size:1rem;">Publicar en Fox City</strong>
+          <div style="font-size:0.74rem; color:var(--muted);">Cualquier persona puede subir o crear un clip ahora mismo</div>
+        </div>
+        <button id="publish-close-btn" class="icon-close" aria-label="Cerrar">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <div id="publish-chain-banner" class="hidden" style="background:var(--accent-soft); color:var(--accent); padding:8px 12px; border-radius:10px; font-size:0.78rem; font-weight:700; display:flex; justify-content:space-between;">
+          <span id="publish-chain-text"></span>
+          <button id="publish-chain-clear" type="button" style="border:0; background:transparent; color:inherit; text-decoration:underline; cursor:pointer;">Quitar</button>
+        </div>
+
+        <div class="mode-tabs">
+          <button type="button" data-pmode="upload" class="mode-btn active">Subir archivo</button>
+          <button type="button" data-pmode="camera" class="mode-btn">Grabar cámara</button>
+          <button type="button" data-pmode="studio" class="mode-btn">Reel Fox</button>
+        </div>
+
+        <div class="pub-grid">
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="video-stage" style="aspect-ratio:9/14; max-height:290px; border-radius:14px; border:1px solid var(--border); width:100%;">
+              <div id="pmode-panel-upload" style="width:100%; height:100%; position:relative; padding:12px;">
+                <video id="upload-preview-video" class="hidden" controls playsinline loop muted style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;"></video>
+                <label id="upload-dropzone" for="video-file-input" class="dropzone">
+                  <strong>Elige un video</strong>
+                  <span style="font-size:0.76rem; color:rgba(255,255,255,0.7);">MP4, WebM o MOV (máx. 60 MB)</span>
+                </label>
+                <input id="video-file-input" type="file" accept="video/mp4,video/webm,video/quicktime" class="hidden" />
+              </div>
+
+              <div id="pmode-panel-camera" class="hidden" style="width:100%; height:100%; position:relative;">
+                <video id="camera-preview" autoplay playsinline muted></video>
+                <div id="camera-overlay" style="position:absolute; inset:0; background:rgba(0,0,0,0.6); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:16px; text-align:center;">
+                  <p id="camera-status" style="margin:0; font-size:0.78rem;">Activa tu cámara para grabar un clip corto.</p>
+                  <button id="camera-start-btn" type="button" class="btn-primary">Activar cámara</button>
+                </div>
+                <div id="camera-controls" class="hidden" style="position:absolute; bottom:12px; left:0; right:0; display:flex; justify-content:center; gap:10px; align-items:center;">
+                  <button id="camera-record-btn" type="button" class="btn-primary" style="background:#dc2626;">Grabar</button>
+                  <span id="camera-timer" style="font-family:ui-monospace, monospace; font-size:0.76rem; background:rgba(0,0,0,0.6); padding:4px 8px; border-radius:6px;">00:00</span>
+                </div>
+              </div>
+
+              <div id="pmode-panel-studio" class="hidden" style="width:100%; height:100%;">
+                <canvas id="studio-preview-canvas"></canvas>
+              </div>
+            </div>
+
+            <div id="studio-extra-controls" class="hidden form-stack">
+              <div id="studio-theme-pills" class="pill-rail"></div>
+              <input id="studio-headline" type="text" class="input" maxlength="46" value="NOCHE EN FOX CITY" placeholder="Texto en pantalla" />
+            </div>
+          </div>
+
+          <form id="publish-form" class="form-stack" style="justify-content:space-between;">
+            <div class="form-stack">
+              <div>
+                <label class="label" for="pub-caption">Descripción</label>
+                <textarea id="pub-caption" rows="3" class="textarea" maxlength="240" required placeholder="Cuenta de qué trata tu video y usa #hashtags..."></textarea>
+              </div>
+              <div>
+                <label class="label" for="pub-district">Distrito</label>
+                <select id="pub-district" class="select"></select>
+              </div>
+              <div>
+                <label class="label" for="pub-sound">Pista / Audio</label>
+                <input id="pub-sound" type="text" class="input" maxlength="60" placeholder="Sonido original de tu clip" />
+              </div>
+            </div>
+            <button id="publish-submit-btn" type="submit" class="btn-primary" style="width:100%;">Publicar ahora</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASS MODAL -->
+  <div id="pass-modal" class="backdrop hidden">
+    <div class="modal modal-sm" role="dialog" aria-label="Tu Pase de Zorro">
+      <div class="modal-head">
+        <div>
+          <strong style="font-size:1rem;">Tu Pase de Zorro</strong>
+          <div style="font-size:0.74rem; color:var(--muted);">Sin contraseña ni registro obligatorio.</div>
+        </div>
+        <button id="pass-close-btn" class="icon-close" aria-label="Cerrar">&#10005;</button>
+      </div>
+      <form id="pass-form" class="modal-body">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div id="pass-preview-avatar" class="avatar avatar-md" style="width:52px; height:52px; border-radius:14px; font-size:1.1rem;"></div>
+          <div id="pass-color-picker" class="color-swatches"></div>
+        </div>
+        <div>
+          <label class="label" for="pass-name-input">Nombre visible</label>
+          <input id="pass-name-input" class="input" maxlength="28" required />
+        </div>
+        <div>
+          <label class="label" for="pass-handle-input">Usuario (@)</label>
+          <input id="pass-handle-input" class="input" maxlength="24" required />
+        </div>
+        <div>
+          <label class="label" for="pass-bio-input">Bio</label>
+          <input id="pass-bio-input" class="input" maxlength="90" placeholder="¿Qué publicas en Fox City?" />
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;">Guardar pase</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-root"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
